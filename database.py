@@ -155,7 +155,18 @@ def view_atms():
 
     conn.close()
 
+# Database query helper
+def fetch_records(query, params=()):
 
+    conn = get_connection()
+
+    try:
+        rows = conn.execute(query, params).fetchall()
+        return [dict(row) for row in rows]
+
+    finally:
+        conn.close()
+        
 if __name__ == "__main__":
 
     initialize_database()
